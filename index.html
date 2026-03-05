@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+
+<html class="light" lang="it"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dharma - Viaggio Interiore</title>
+<!-- Google Fonts: Noto Serif -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#faba60e0",
+                        "background-primary": "#faba60e0",
+                        "background-light": "#faba60e0", /* Stone grey */
+                        "background-dark": "#1c1c1e",
+                        "stone-text": "#44403c",
+                        "stone-border": "#d6d3d1",
+                    },
+                    fontFamily: {
+                        "display": ["Noto Serif", "serif"],
+                        "sans": ["Noto Sans", "sans-serif"],
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem", 
+                        "lg": "1rem", 
+                        "xl": "1.5rem", 
+                        "2xl": "2rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom utilities for vertical text and smooth scrolling */
+        .vertical-text {
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            transform: rotate(180deg);
+        }
+        
+        body {
+            scroll-behavior: smooth;
+            /* background-color: #faba60e0 !important; CORALLO */
+            /* background: linear-gradient(to bottom, #b89543, #f0b342) !important; */
+            /* background-color: #D9B573 !important; */
+        }
+
+        .text-white-on-red {
+            color: white;
+        }
+
+        .fixed-bg{
+            position: fixed !important;
+            top: 0 !important;
+            width: 100vw;
+            height: 100vh;
+            background-image: url(img/1\ 5.jpg);
+            background-size: cover;
+        }
+
+        @media only screen and (max-width: 768px) {
+            .fixed-bg{
+                background-image: url(img/2\ 6.jpg);
+            }
+        }
+        #menu-panel{
+            background-color: #8c704b9c;
+        }
+
+
+        /* Subtle fade in animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 1s ease-out forwards;
+        }
+    </style>
+</head>
+<body class=" font-display text-white dark:text-white antialiased selection:bg-primary">
+
+    <div class="fixed-bg"></div>
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+<!-- Navigation -->
+<nav id="main-nav" class="w-full px-6 md:px-12 py-8 flex items-center justify-between z-50 bg-transparent transition-all duration-500 transform translate-y-0">
+<!-- Left: Logo Mark -->
+<div class="flex items-center gap-2 group cursor-pointer">
+<a href="index.html">
+<img src="img/Logo Dharma Travel.png" alt="Dharma Travel Logo" class="h-16 w-auto group-hover:scale-105 transition-transform duration-300">
+</a>
+</div>
+<!-- Center: Links (Desktop) -->
+<div class="hidden md:flex items-center gap-12">
+<a class="text-sm tracking-widest uppercase hover:text-primary transition-colors duration-300" href="index.html">dharma</a>
+<a class="text-sm tracking-widest uppercase hover:text-primary transition-colors duration-300" href="details.html">journeys</a>
+<a class="text-sm tracking-widest uppercase hover:text-primary transition-colors duration-300" href="magazine.html">journal</a>
+<a class="text-sm tracking-widest uppercase hover:text-primary transition-colors duration-300" href="contacts.html">contacts</a>
+</div>
+<!-- Right: Action -->
+<div class="flex items-center gap-6" >
+<button id="burger-menu" class="p-2 rounded-full dark:hover:bg-stone-800 transition-colors">
+<span class="material-symbols-outlined text-xl">menu</span>
+</button>
+</div>
+</nav>
+
+<!-- Canvas Menu -->
+<div id="canvas-menu" class="fixed inset-0 z-[100] hidden">
+<!-- Overlay -->
+<div class="absolute inset-0 bg-black/60 backdrop-blur-sm" id="menu-overlay"></div>
+<!-- Menu Panel -->
+<div class="absolute right-0 top-0 h-full w-80 bg-[#dc9900] shadow-2xl transform translate-x-full transition-transform duration-500 ease-in-out" id="menu-panel">
+<div class="h-full flex flex-col p-8">
+<!-- Header -->
+<div class="flex items-center justify-between mb-12">
+<div class="flex items-center gap-2">
+<img src="img/Logo Dharma Travel.png" alt="Dharma Travel Logo" class="h-15 w-auto">
+</div>
+<button id="close-menu" class="p-2 rounded-full hover:bg-white/20 transition-colors">
+<span class="material-symbols-outlined text-xl text-white">close</span>
+</button>
+</div>
+<!-- Navigation Links -->
+<nav class="flex-1 flex flex-col gap-6">
+<a href="index.html" class="group flex items-center justify-between py-2 border-b border-white/20">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-white">home</span>
+<span class="text-base tracking-widest uppercase text-white">Home</span>
+</div>
+</a>
+<a href="details.html" class="group flex items-center justify-between py-2 border-b border-white/20">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-white">explore</span>
+<span class="text-base tracking-widest uppercase text-white">Journeys</span>
+</div>
+</a>
+<a href="magazine.html" class="group flex items-center justify-between py-2 border-b border-white/20">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-white">auto_stories</span>
+<span class="text-base tracking-widest uppercase text-white">Journal</span>
+</div>
+</a>
+<a href="contacts.html" class="group flex items-center justify-between py-2 border-b border-white/20">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-white">mail</span>
+<span class="text-base tracking-widest uppercase text-white">Contatti</span>
+</div>
+</a>
+</nav>
+<!-- Footer -->
+<div class="mt-auto pt-8 border-t border-white/20">
+<p class="text-xs text-white/60 italic">Viaggio consapevole per l'anima</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Hero Section -->
+<header class="relative w-full min-h-[85vh] flex flex-col md:flex-row px-6 md:px-12 pb-12 gap-8 md:gap-16">
+<!-- Vertical Brand Name (Left Sidebar Effect) -->
+<div class="hidden md:flex w-[60px] flex-col justify-center items-center py-10 relative">
+<!-- <div class="h-full w-[1px] bg-stone-300 dark:bg-stone-700 absolute left-1/2 top-0 -translate-x-1/2"></div> -->
+<h1 class="vertical-text text-6xl lg:text-8xl font-thin tracking-[0.15em] dark:bg-background-dark py-10 z-10">
+                    TRAVEL
+                </h1>
+</div>
+<!-- Mobile Brand Name -->
+<div class="md:hidden pt-4 pb-8">
+<h1 class="text-5xl font-thin tracking-[0.15em] text-center">DHARMA</h1>
+</div>
+<!-- Hero Image & Intro -->
+<div class="flex-1 relative rounded-2xl overflow-hidden group">
+<!-- Image -->
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-[2s] ease-in-out group-hover:scale-105" data-alt="Serene mountain landscape at sunrise" style="background-image: url('img/Arizona-2.jpg');"></div>
+<!-- img unsplash -->
+<!-- https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1600&q=80 -->
+<!-- Overlay Gradient -->
+<div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
+<!-- Content -->
+<div class="absolute bottom-0 left-0 p-8 md:p-16 max-w-2xl text-white">
+<div class="flex items-center gap-4 mb-6">
+<span class="block w-12 h-[1px] bg-white/70"></span>
+<span class="text-xs uppercase tracking-[0.2em] text-white/90">Trova il tuo centro</span>
+</div>
+<h2 class="text-3xl md:text-5xl font-medium leading-tight mb-8 drop-shadow-sm">
+                        Un viaggio interiore attraverso i luoghi più sacri del mondo.
+                    </h2>
+<button class="flex items-center gap-3 text-sm font-bold tracking-widest uppercase hover:gap-5 transition-all duration-300 group/btn">
+<span>Inizia il Cammino</span>
+<span class="material-symbols-outlined text-lg group-hover/btn:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="w-full flex flex-col gap-32 py-24 px-6 md:px-12 max-w-[1600px] mx-auto">
+<!-- Section 1: The Art of Slow Travel (Text Left, Image Right) -->
+<section class="flex flex-col md:flex-row items-center gap-12 md:gap-24 animate-fade-in">
+<!-- Text Side -->
+<div class="flex-1 flex flex-col gap-8 md:pr-10">
+<div class="flex flex-col gap-2">
+<span class="material-symbols-outlined text-primary text-xl mb-2">trip_origin</span>
+<h2 class="text-4xl md:text-5xl font-light text-white dark:text-white leading-tight" >
+    Petra e il Deserto: <br/><span class="italic font-normal">Viaggio nel Cuore della Storia</span>
+</h2>
+</div>
+<p class="text-lg md:text-xl text-white dark:text-white leading-loose font-light">
+    Un viaggio in Giordania tra meraviglie senza tempo e paesaggi che parlano all’anima. Dalla città rosa di Petra, scolpita nella roccia e custode di antiche civiltà, fino al silenzio mistico del deserto del Wadi Rum, vivrai un’esperienza che unisce scoperta, contemplazione e avventura. Un percorso tra storia, spiritualità e natura per riscoprire il valore del viaggio come esperienza interiore oltre che culturale.
+                    </p>
+</div>
+<!-- Image Side -->
+<div class="flex-1 w-full h-[500px] md:h-[600px] rounded-2xl overflow-hidden relative">
+<div class="w-full h-full bg-cover bg-center transition-all duration-700 ease-in-out" data-alt="Close up of raked sand in a traditional Japanese Zen garden" style="background-image: url('img/Petra.jpg');"></div>
+</div>
+</section>
+
+<!-- Section 2: Kyoto Temples (Image Left, Text Right) -->
+<section class="flex flex-col-reverse md:flex-row items-center gap-12 md:gap-24">
+<!-- Image Side -->
+<div class="flex-1 w-full h-[500px] md:h-[600px] rounded-2xl overflow-hidden relative">
+<div class="w-full h-full bg-cover bg-center transition-all duration-700 ease-in-out" data-alt="Cherry blossoms in Kyoto temple garden" data-location="Kyoto, Japan" style="background-image: url('img/japan\ soul.jpg');"></div>
+
+</div>
+<!-- Text Side -->
+<div class="flex-1 flex flex-col gap-8 md:pl-10 text-right md:items-end">
+<div class="flex flex-col gap-2 items-end">
+<span class="w-12 h-[1px] bg-primary mb-4"></span>
+<h2 class="text-4xl md:text-5xl font-light text-white dark:text-white leading-tight"  >
+    Tradizione e Silenzio<br> tra Templi e Natura
+                        </h2>
+</div>
+<p class="text-lg md:text-xl text-white dark:text-white leading-loose font-light">
+    Un viaggio in Giappone tra antichi templi, foreste sacre e città dove modernità e tradizione convivono in armonia. Dalle meditazioni nei monasteri zen ai sentieri spirituali di Kyoto e Nara, fino alla contemplazione del Monte Fuji, vivrai un’esperienza che unisce cultura, bellezza e ricerca interiore. Un percorso per rallentare, ritrovare equilibrio e scoprire il Giappone più autentico.
+                    </p>
+<button class="mt-4 px-8 py-3 border border-white/30 dark:border-white/30 rounded-lg hover:border-primary hover:text-primary transition-colors text-sm uppercase tracking-widest w-fit text-white">
+                        Vedi l'Itinerario
+                    </button>
+</div>
+</section>
+<!-- Section 1: The Art of Slow Travel (Text Left, Image Right) -->
+<section class="flex flex-col md:flex-row items-center gap-12 md:gap-24 animate-fade-in">
+    <!-- Text Side -->
+    <div class="flex-1 flex flex-col gap-8 md:pr-10">
+    <div class="flex flex-col gap-2">
+    <span class="material-symbols-outlined text-primary text-xl mb-2">trip_origin</span>
+    <h2 class="text-4xl md:text-5xl font-light text-white dark:text-white leading-tight"  >
+        Alla Scoperta del Sacro<br/><span class="italic font-normal text-primary">Dentro e Fuori</span>
+    </h2>
+    </div>
+    <p class="text-lg md:text-xl text-white dark:text-white leading-loose font-light">
+        Parti per un ritiro spirituale in <b>India</b> che trasforma corpo e mente. Un percorso autentico tra i luoghi sacri del <b>Dharma</b>, meditazioni nei templi millenari, incontri con maestri spirituali e momenti di profonda connessione interiore.<br><br> Attraverso pratiche di yoga, meditazione e mindfulness, esplorerai i principali <b>centri spirituali di Rishikesh, Varanasi e il cuore dell’Himalaya</b>, sperimentando l’armonia tra tradizione e consapevolezza. Un’esperienza di crescita personale per ritrovare equilibrio, pace e uno scopo più profondo nella vita.
+                        </p>
+    </div>
+    <!-- Image Side -->
+    <div class="flex-1 w-full h-[500px] md:h-[600px] rounded-2xl overflow-hidden relative">
+    <div class="w-full h-full bg-cover bg-center transition-all duration-700 ease-in-out" data-alt="Close up of raked sand in a traditional Japanese Zen garden" style="background-image: url('img/bg-cts2.png');"></div>
+    </div>
+    </section>
+<!-- Philosophy Break -->
+<section class="py-20 flex justify-center">
+<div class="max-w-3xl text-center flex flex-col items-center gap-8">
+<span class="material-symbols-outlined text-4xl text-white/50">self_improvement</span>
+<p class="text-2xl md:text-4xl font-serif italic text-white dark:text-white leading-relaxed"  >
+                        "Lo scopo della vita è far battere il tuo cuore in sintonia con il ritmo dell'universo."
+                    </p>
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+</div>
+</section>
+<!-- Section 3: Himalayan Silence (Text Left, Image Right) -->
+<section class="flex flex-col md:flex-row items-center gap-12 md:gap-24">
+<!-- Text Side -->
+<div class="flex-1 flex flex-col gap-8 md:pr-10">
+<div class="flex flex-col gap-2">
+<span class="w-12 h-[1px] bg-primary mb-4"></span>
+<h2 class="text-4xl md:text-5xl font-light text-white dark:text-white leading-tight"  >
+                            Silenzio <br/>Himalayano
+                        </h2>
+</div>
+<p class="text-lg md:text-xl text-white dark:text-white leading-loose font-light">
+                        Sali sul tetto del mondo. Trova chiarezza nell'aria rarefatta e nelle vette maestose dell'Himalaya, guidato da Sherpa locali e maestri spirituali che chiamano queste montagne casa.
+                    </p>
+<button class="mt-4 px-8 py-3 border border-white/30 dark:border-white/30 rounded-lg hover:border-primary hover:text-primary transition-colors text-sm uppercase tracking-widest w-fit text-white">
+                        Vedi l'Itinerario
+                    </button>
+</div>
+<!-- Image Side -->
+<div class="flex-1 w-full h-[500px] md:h-[600px] rounded-2xl overflow-hidden relative">
+<div class="w-full h-full bg-cover bg-center grayscale hover:grayscale-0 transition-all duration-700 ease-in-out" data-alt="Snow capped majestic Himalayan mountain peaks under a clear sky" data-location="Nepal" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC-paeWQ53Z6iwVEFx2bfyby5w-FS_vn8JGGknYHDN-faLaFwVrvoa5SSPrRhSuyLUzDaDnJ1Tlxt0Lt4dZdZVrhqRKdudfqoUdgjZrtpAgWl_IhI6rxIgwPDvZkuxB5zYXJkIWgcrrArmHpr_Qvdh0E_XZnkWYqtt6UYcWvBv2y2NC90rbZQ89Qyt5Xl51itKmujO6DMTcCJ3R5gy-n1kUWuvjdr-wG0m_Yvyd5dozoHtXhyzX1GE0VeoHzA5duFxglrksnKLoEGc');"></div>
+<!-- Location Tag -->
+<div class="absolute top-6 right-6 bg-[#c72f00]/80 px-4 py-2 rounded-full backdrop-blur-sm">
+<span class="text-xs font-bold tracking-widest uppercase text-white">Nepal</span>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full border-t border-white/20 mt-auto">
+<div class="max-w-[1600px] mx-auto px-6 md:px-12 py-20">
+<div class="flex flex-col md:flex-row justify-between gap-16">
+<!-- Brand -->
+<div class="flex flex-col gap-6 md:w-1/4">
+<div class="flex items-center gap-2">
+<img src="img/Logo Dharma Travel.png" alt="Dharma Travel Logo" class="h-10 w-auto">
+</div>
+<p class="text-white/80 text-sm leading-relaxed">
+                            Viaggio consapevole per chi cerca il senso.<br/>Riconnettiti con te stesso e con il mondo.
+                        </p>
+<div class="flex gap-4 mt-2">
+<!-- Social Placeholders -->
+<div class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center hover:bg-white hover:text-[#c72f00] transition-colors cursor-pointer">
+<span class="text-xs">IG</span>
+</div>
+<div class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center hover:bg-white hover:text-[#c72f00] transition-colors cursor-pointer">
+<span class="text-xs">TW</span>
+</div>
+</div>
+</div>
+<!-- Columns -->
+<div class="flex-1 grid grid-cols-1 sm:grid-cols-3 gap-12">
+<!-- Col 1 -->
+<div class="flex flex-col gap-6">
+<h4 class="text-xs font-bold uppercase tracking-[0.2em] text-white/60">Viaggio</h4>
+<a class="text-white hover:text-white/70 transition-colors" href="#">Destinazioni</a>
+<a class="text-white hover:text-white/70 transition-colors" href="#">Ritiri</a>
+<a class="text-white hover:text-white/70 transition-colors" href="#">Esperienze</a>
+</div>
+<!-- Col 2 -->
+<div class="flex flex-col gap-6">
+<h4 class="text-xs font-bold uppercase tracking-[0.2em] text-white/60">Significato</h4>
+<a class="text-white hover:text-white/70 transition-colors" href="#">Filosofia</a>
+<a class="text-white hover:text-white/70 transition-colors" href="#">La Nostra Storia</a>
+<a class="text-white hover:text-white/70 transition-colors" href="#">Impatto</a>
+</div>
+<!-- Col 3 -->
+<div class="flex flex-col gap-6">
+<h4 class="text-xs font-bold uppercase tracking-[0.2em] text-white/60">Contatto</h4>
+<a class="text-white hover:text-white/70 transition-colors" href="#">Journal</a>
+<a class="text-white hover:text-white/70 transition-colors" href="#">Newsletter</a>
+<a class="text-white hover:text-white/70 transition-colors" href="#">Contatti</a>
+</div>
+</div>
+</div>
+<div class="mt-20 pt-8 border-t border-white/20 flex flex-col md:flex-row justify-between items-center text-xs text-white/60 gap-4">
+<p>© 2024 Dharma. Tutti i diritti riservati.</p>
+<div class="flex gap-8">
+<a class="hover:text-white" href="#">Privacy Policy</a>
+<a class="hover:text-white" href="#">Termini di Servizio</a>
+</div>
+</div>
+</div>
+</footer>
+</div>
+
+<!-- JavaScript for Menu -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const burgerMenu = document.getElementById('burger-menu');
+    const closeMenu = document.getElementById('close-menu');
+    const canvasMenu = document.getElementById('canvas-menu');
+    const menuOverlay = document.getElementById('menu-overlay');
+    const menuPanel = document.getElementById('menu-panel');
+    
+    function openMenu() {
+        canvasMenu.classList.remove('hidden');
+        setTimeout(function() {
+            menuPanel.classList.remove('translate-x-full');
+        }, 10);
+        document.body.style.overflow = 'hidden';
+    }
+    
+    function closeMenuFunc() {
+        menuPanel.classList.add('translate-x-full');
+        setTimeout(function() {
+            canvasMenu.classList.add('hidden');
+        }, 500);
+        document.body.style.overflow = '';
+    }
+    
+    if (burgerMenu) burgerMenu.addEventListener('click', openMenu);
+    if (closeMenu) closeMenu.addEventListener('click', closeMenuFunc);
+    if (menuOverlay) menuOverlay.addEventListener('click', closeMenuFunc);
+    
+    // Close menu on Escape key
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && !canvasMenu.classList.contains('hidden')) {
+            closeMenuFunc();
+        }
+    });
+});
+</script>
+
+<!-- JavaScript for Header Scroll Effect -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const nav = document.getElementById('main-nav');
+    const body = document.body;
+    let ticking = false;
+    let wasFixed = false;
+    
+    // Add padding-top to body equal to nav height when fixed
+    const navHeight = nav.offsetHeight;
+    
+    function updateNav() {
+        const currentScroll = window.pageYOffset;
+        
+        if (currentScroll > 150) {
+            if (!wasFixed) {
+                // Add padding to prevent jump
+                body.style.paddingTop = navHeight + 'px';
+                nav.classList.remove('bg-transparent', 'py-8');
+                nav.classList.add('fixed', 'top-0', 'left-0', 'right-0', 'backdrop-blur-md', 'shadow-lg', 'py-4');
+                wasFixed = true;
+            }
+        } else {
+            if (wasFixed) {
+                // Remove padding
+                body.style.paddingTop = '0';
+nav.classList.remove('fixed', 'top-0', 'left-0', 'right-0', 'bg-[#6e2a92]/95', 'backdrop-blur-md', 'shadow-lg', 'py-4');
+                nav.classList.add('bg-transparent', 'py-8');
+                wasFixed = false;
+            }
+        }
+        
+        ticking = false;
+    }
+    
+    window.addEventListener('scroll', function() {
+        if (!ticking) {
+            requestAnimationFrame(updateNav);
+            ticking = true;
+        }
+    });
+    
+    updateNav();
+});
+</script>
+</body></html>
